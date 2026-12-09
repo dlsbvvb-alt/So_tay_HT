@@ -1,30 +1,10 @@
-# Sổ tay công việc Pro
-
-## 1. Chạy thử trên máy tính
-Giải nén ZIP. Mở terminal tại thư mục chứa index.html, chạy `python -m http.server 8000` (cần Python), mở http://localhost:8000. Thêm ghi chú, tải lại trang để kiểm tra lưu IndexedDB. Không mở trực tiếp file HTML nếu muốn kiểm tra PWA.
-
-## 2. Đưa lên GitHub Pages
-1. Đăng nhập github.com, tạo repository public tên so-tay-pro. Không tải bản sao lưu, mật khẩu hay dữ liệu công việc lên repository.
-2. Upload index.html, style.css, app.js, manifest.json, sw.js và hai icon PNG vào thư mục gốc, commit.
-3. Settings > Pages > Deploy from a branch > main > / (root) > Save.
-4. Chờ GitHub cấp URL HTTPS, mở URL đó. Mã nguồn công khai; dữ liệu ghi chú không nằm trong repository.
-
-## 3. Cài đặt
-Android: mở URL bằng Chrome, menu ba chấm > Cài đặt ứng dụng hoặc Thêm vào màn hình chính.
-iPhone: mở URL bằng Safari, Chia sẻ > Thêm vào MH chính > Thêm.
-Máy tính: Chrome/Edge, chọn biểu tượng cài đặt ở thanh địa chỉ nếu có. Mở online lần đầu để cache tài nguyên, sau đó thử chế độ máy bay. Menu có thể khác theo phiên bản trình duyệt.
-
-## 4. Đồng bộ tùy chọn
-1. Tạo dự án tại supabase.com, chọn gói miễn phí nếu còn phù hợp.
-2. SQL Editor > New query, dán nội dung supabase.sql và Run một lần.
-3. Authentication > Providers: bật email/password. Cấu hình Site URL thành URL GitHub Pages. Xác nhận email nếu được yêu cầu.
-4. Lấy Project URL và publishable key hoặc anon key từ phần Connect/API Keys. Không dùng secret hoặc service_role.
-5. Trong app > Cài đặt, nhập URL, key, email, mật khẩu; Đăng ký rồi Đăng nhập. Đẩy lên cloud để tạo bản đầu tiên. Trên thiết bị thứ hai, đăng nhập cùng tài khoản, Tải từ cloud.
-6. Trước khi đổi thiết bị, đẩy bản mới nhất. Trước khi sửa trên thiết bị khác, tải bản mới nhất. Nếu báo xung đột, sao lưu JSON và đối chiếu thủ công. Không có tự động gộp. Phiên đăng nhập chỉ giữ trong bộ nhớ; đăng nhập lại khi tải lại trang hoặc hết hạn token.
-
-## 5. Báo cáo và dữ liệu
-Chọn khoảng ngày (tuần/tháng/quý/năm), nhóm, độ chi tiết rồi Tổng hợp. Chỉnh nội dung trước khi xuất DOCX hoặc TXT; CSV xuất danh sách theo bộ lọc. In/lưu PDF tùy trình duyệt. DOCX là báo cáo cá nhân A4, Times New Roman 14, chưa phải văn bản hành chính hoàn chỉnh theo Nghị định 30. Nhập giọng nói bằng micro bàn phím nếu thiết bị hỗ trợ.
-Sao lưu JSON thường xuyên. Khôi phục thay thế toàn bộ dữ liệu. Xóa dữ liệu trình duyệt có thể mất ghi chú. Không nhập thông tin người bệnh hoặc tài liệu mật khi chưa có phê duyệt. Dữ liệu local không mã hóa riêng. Không có đính kèm, nhắc việc nền, lịch lặp, AI, XLSX, PIN hay đồng bộ tự động trong bản này.
-
-## 6. Kiểm tra trước khi sử dụng thực tế
-Thử thêm/sửa/xóa nhóm và ghi chú, tải lại, thử offline, xuất DOCX mở trong Word, CSV mở trong Excel, sao lưu và khôi phục, đồng bộ hai thiết bị và thử xung đột. Chỉ kiểm tra cú pháp JavaScript trong môi trường tạo mã; chưa kiểm thử trên điện thoại hay Supabase thật. Gói miễn phí và giao diện dịch vụ có thể thay đổi.
+# Sổ tay công việc Pro 2.0
+1. Trên mỗi thiết bị, Cài đặt > Tải JSON, lưu bản sao riêng. Không xóa ứng dụng hoặc dữ liệu trình duyệt.
+2. Giải nén ZIP, tải các tệp lên thư mục gốc repository So_tay_HT hiện tại, Commit changes. Có thể xóa supabase.sql cũ. Chờ Pages triển khai. Đóng mọi cửa sổ ứng dụng rồi mở lại, kiểm tra tiêu đề 2.0.
+3. Vào https://console.cloud.google.com/ tạo project, bật Google Drive API trong APIs & Services > Library.
+4. Google Auth Platform: Branding (tên ứng dụng, email hỗ trợ), Audience (External, Testing, thêm email của mình vào Test users), Data Access (scope https://www.googleapis.com/auth/drive.appdata).
+5. Clients > Create client > Web application. Authorized JavaScript origins: https://dlsbvvb-alt.github.io (không có đường dẫn). Không cần redirect URI cho token popup. Sao chép Client ID, không dùng client secret.
+6. Mở ứng dụng, Cài đặt > Đồng bộ Google Drive, nhập Client ID, Kết nối Google, chọn tài khoản và cấp quyền. Chấp nhận tạo bản đầu tiên trên thiết bị chứa dữ liệu chính. Trên thiết bị khác, dùng cùng Client ID và tài khoản, chọn tải bản Drive nếu được hỏi. Sao lưu trước khi thay thế.
+7. Kiểm tra bằng ghi chú mẫu: lưu trên máy A, chờ đồng bộ, mở máy B và đồng bộ ngay. Kiểm tra sửa/xóa và sao lưu. Không chỉnh đồng thời trên nhiều máy: kiểm tra phiên bản không phải khóa giao dịch nguyên tử. Nếu xung đột, xuất JSON từng máy trước khi chọn bản Drive. Không tự gộp.
+8. Đồng bộ sau khi lưu, khi trở lại ứng dụng, khi có mạng và mỗi phút khi đang mở; tạm hoãn khi soạn ghi chú/báo cáo. Token chỉ trong bộ nhớ, cần kết nối lại khi hết hạn hoặc mở lại. Không có đồng bộ nền khi đóng app. Drive appDataFolder không hiện như tệp thông thường; dùng Tải JSON để sao lưu riêng. Không nhập dữ liệu bệnh nhân, tài liệu mật nếu chưa được phép. Gói miễn phí phụ thuộc hạn mức Google.
+9. Chưa kiểm thử OAuth thực tế, iPhone hoặc nhiều thiết bị. DOCX giữ nguyên mẫu cũ, chưa đủ thể thức Nghị định 30. CSV mở bằng Excel, PDF qua in. Không có tải báo cáo trực tiếp lên Drive.
